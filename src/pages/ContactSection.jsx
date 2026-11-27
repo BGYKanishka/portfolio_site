@@ -3,12 +3,12 @@ import ContactForm from '../components/ContactForm';
 import { Github, Linkedin, BookOpen, Mail } from 'lucide-react';
 import PageTitle from '../components/PageTitle';
 
-export default function ContactSection() {
+export default function ContactSection({ isStacked = false }) {
   return (
     <>
-      <PageTitle title="Connect" />
-      <section className="px-6 flex items-center min-h-[calc(100vh-6rem)] pt-28 pb-16 md:pt-0 md:pb-0 transition-colors duration-300">
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+      {!isStacked && <PageTitle title="Connect" />}
+      <section className={`px-6 flex items-center overflow-x-clip transition-colors duration-300 ${isStacked ? 'py-10' : 'pt-4 pb-12 md:pt-8 md:pb-16'}`}>
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 lg:gap-20 items-center">
 
         {/* Left Column */}
         <div className="flex flex-col items-start text-left z-20">
@@ -71,7 +71,7 @@ export default function ContactSection() {
         </div>
 
         {/* Right Column */}
-        <div className="w-full max-w-xl mx-auto md:mx-0 md:ml-auto relative mt-12 md:mt-0">
+        <div className="w-full max-w-xl mx-auto md:mx-0 md:ml-auto relative">
           
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-blue-500 blur-[100px] w-full h-[120%] opacity-10 dark:opacity-20 rounded-full z-0 pointer-events-none"></div>
           

@@ -1,38 +1,142 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { projectsData } from '../data/projectsData';
-import { Github, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { Github, ArrowUpRight, ChevronRight } from 'lucide-react';
 import PageTitle from '../components/PageTitle';
 
 const typeLabel = {
   systems: 'Systems',
   ai: 'AI / Native',
-  distributed: 'Distributed',
+  distributed: 'Distributed Systems',
   fullstack: 'Full-Stack',
 };
 
-const typeBadge = {
-  systems: 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
-  ai: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
-  distributed: 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20',
-  fullstack: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
-};
+function ProjectDetails({ project, index, total }) {
+  return (
+    <div className="bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-[#27272a] rounded-2xl p-6 md:p-8 flex flex-col">
+      {/* Top Metadata Row */}
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <span className="text-xs font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
+          {typeLabel[project.type] ?? project.type}
+        </span>
 
-export default function ProjectsSection() {
+        <span className="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+          {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          {project.status === 'Ongoing' && (
+            <span className="text-emerald-600 dark:text-emerald-400"> · In Progress</span>
+          )}
+        </span>
+      </div>
+
+      {/* Title */}
+      <h3 className="text-2xl md:text-3xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight mb-4">
+        {project.title}
+      </h3>
+
+      {/* Description */}
+      <p className="text-zinc-600 dark:text-zinc-400 text-sm md:text-base leading-relaxed mb-6">
+        {project.description}
+      </p>
+
+      {/* Key Highlights */}
+      {project.highlights?.length > 0 && (
+        <div className="pt-5 mb-6 border-t border-zinc-100 dark:border-zinc-800/80">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-3">
+            Key Highlights
+          </p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
+            {project.highlights.map((highlight, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-2 text-xs md:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300"
+              >
+                <span className="text-zinc-400 dark:text-zinc-600 select-none">—</span>
+                <span>{highlight}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Technology Stack */}
+      <div className="mb-6">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-2.5">
+          Stack
+        </p>
+        <div className="flex flex-wrap gap-1.5">
+          {project.techStack.map((tech, idx) => (
+            <span
+              key={idx}
+              className="px-2.5 py-1 bg-zinc-100/80 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200/80 dark:border-zinc-800 rounded-md font-mono text-xs"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Action Links */}
+      <div className="flex flex-wrap items-center gap-5 pt-5 border-t border-zinc-100 dark:border-zinc-800/80">
+        {project.githubLink && (
+          <a
+            href={project.githubLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.title} source on GitHub`}
+            className="inline-flex items-center gap-2 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors font-medium text-sm"
+          >
+            <Github size={16} />
+            <span>Source Code</span>
+          </a>
+        )}
+
+        {project.auxLink && (
+          <a
+            href={project.auxLink.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium text-sm ml-auto group/action"
+          >
+            <span>{project.auxLink.label}</span>
+            <ArrowUpRight
+              size={15}
+              className="group-hover/action:translate-x-0.5 group-hover/action:-translate-y-0.5 transition-transform"
+            />
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+export default function ProjectsSection({ isStacked = false }) {
+  const [selectedId, setSelectedId] = useState(projectsData[0].id);
+
+  const selectedIndex = Math.max(
+    0,
+    projectsData.findIndex((p) => p.id === selectedId)
+  );
+  const selectedProject = projectsData[selectedIndex];
+
   return (
     <>
-      <PageTitle title="Projects" />
-      <section className="px-6 flex flex-col justify-center min-h-[calc(100vh-6rem)] pt-28 pb-16 md:pt-24 md:pb-20 transition-colors duration-300 relative">
+      {!isStacked && <PageTitle title="Projects" />}
 
-        {/* Ambient */}
-        <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-          <div className="absolute top-1/3 -right-32 w-[30rem] h-[30rem] bg-blue-500 blur-[150px] opacity-10 dark:opacity-20 rounded-full"></div>
-          <div className="absolute bottom-1/4 -left-32 w-[24rem] h-[24rem] bg-purple-500 blur-[150px] opacity-8 dark:opacity-15 rounded-full"></div>
+      <section
+        className={`px-6 flex flex-col overflow-x-clip transition-colors duration-300 relative ${isStacked
+            ? 'py-10'
+            : 'pt-4 pb-12 md:pt-6 md:pb-16'
+          }`}
+      >
+        {/* Ambient Background */}
+        <div className="absolute inset-0 overflow-hidden z-0 pointer-events-none">
+          <div className="absolute top-1/4 -right-32 w-[30rem] h-[30rem] bg-blue-500 blur-[150px] opacity-8 dark:opacity-15 rounded-full" />
+          <div className="absolute bottom-1/4 -left-32 w-[24rem] h-[24rem] bg-emerald-500 blur-[150px] opacity-8 dark:opacity-15 rounded-full" />
         </div>
 
         <div className="max-w-6xl mx-auto w-full relative z-10">
 
           {/* Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 text-center md:text-left">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12 text-center md:text-left">
             <div>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 leading-[1.1]">
                 Featured{' '}
@@ -40,6 +144,7 @@ export default function ProjectsSection() {
                   Projects.
                 </span>
               </h2>
+
               <p className="text-zinc-600 dark:text-zinc-400 text-base md:text-lg max-w-2xl leading-relaxed mx-auto md:mx-0">
                 Production deployments, systems tools, and distributed backends I've built and shipped.
               </p>
@@ -48,100 +153,95 @@ export default function ProjectsSection() {
             <a
               href="https://github.com/BGYKanishka"
               target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-zinc-700 dark:text-zinc-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors shrink-0 mx-auto md:mx-0"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors shrink-0 mx-auto md:mx-0 group/link"
             >
+              <Github size={16} />
               <span>More on GitHub</span>
-              <ArrowUpRight size={16} />
+              <ArrowUpRight
+                size={15}
+                className="group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform"
+              />
             </a>
           </div>
 
-          {/* Projects Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {projectsData.map((project) => (
-              <div
-                key={project.id}
-                className="bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-[#27272a] rounded-3xl overflow-hidden hover:shadow-2xl hover:shadow-blue-500/10 dark:hover:shadow-blue-500/5 transition-all duration-500 group flex flex-col"
-              >
-                <div className="p-6 md:p-8 flex flex-col flex-grow">
+          {/* Master-Detail Split Layout */}
+          <div className="grid grid-cols-1 md:grid-cols-[270px_1fr] lg:grid-cols-[320px_1fr] gap-6 lg:gap-8 items-start">
 
-                  {/* Top row: title + badges */}
-                  <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <h3 className="text-xl md:text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {project.title}
-                    </h3>
-                    {project.type && (
-                      <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase border ${typeBadge[project.type] ?? 'bg-zinc-500/10 text-zinc-400 border-zinc-500/20'}`}>
-                        {typeLabel[project.type] ?? project.type}
-                      </span>
-                    )}
-                    {project.status && (
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border transition-colors duration-300 ${project.status === 'Completed'
-                        ? 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200/50 dark:border-emerald-500/20'
-                        : 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200/50 dark:border-blue-500/20'
-                        }`}>
-                        {project.status}
-                      </span>
-                    )}
-                  </div>
+            {/* Left Column: Project Selector List */}
+            <div className="flex flex-col space-y-2" role="tablist" aria-label="Projects list">
+              {projectsData.map((project, idx) => {
+                const isSelected = project.id === selectedProject.id;
+                return (
+                  <div key={project.id} className="flex flex-col">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setSelectedId(project.id)}
+                      className={`w-full text-left px-4 py-3.5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-3 group ${isSelected
+                          ? 'bg-white dark:bg-[#18181b] border-zinc-300 dark:border-zinc-700 shadow-sm'
+                          : 'bg-transparent border-transparent hover:bg-white/60 dark:hover:bg-zinc-900/50 hover:border-zinc-200/70 dark:hover:border-zinc-800/80'
+                        }`}
+                    >
+                      <div className="flex items-start gap-3 min-w-0">
+                        <span
+                          className={`text-xs font-mono mt-0.5 shrink-0 transition-colors ${isSelected
+                              ? 'text-blue-600 dark:text-blue-400 font-semibold'
+                              : 'text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-500 dark:group-hover:text-zinc-400'
+                            }`}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <div className="min-w-0">
+                          <div
+                            className={`text-sm font-semibold tracking-tight truncate transition-colors ${isSelected
+                                ? 'text-zinc-900 dark:text-zinc-50'
+                                : 'text-zinc-600 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-zinc-200'
+                              }`}
+                          >
+                            {project.title}
+                          </div>
+                          <div className="text-[11px] text-zinc-400 dark:text-zinc-500 mt-0.5">
+                            {typeLabel[project.type] ?? project.type}
+                          </div>
+                        </div>
+                      </div>
 
-                  <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed mb-5">
-                    {project.description}
-                  </p>
+                      <ChevronRight
+                        size={16}
+                        className={`shrink-0 transition-all ${isSelected
+                            ? 'text-blue-600 dark:text-blue-400 translate-x-0.5 rotate-90 md:rotate-0'
+                            : 'text-zinc-300 dark:text-zinc-700 group-hover:text-zinc-500 dark:group-hover:text-zinc-400'
+                          }`}
+                      />
+                    </button>
 
-                  {/* Key highlights */}
-                  {project.highlights && (
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 mb-5">
-                      {project.highlights.map((h, i) => (
-                        <li key={i} className="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400">
-                          <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0"></span>
-                          {h}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {/* Tech Stack Pills */}
-                  <div className="flex flex-wrap gap-2 mb-5">
-                    {project.techStack.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-2.5 py-1 bg-zinc-100 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700/50 rounded-full text-xs font-semibold tracking-wide"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Action Links */}
-                  <div className="flex items-center space-x-4 pt-5 border-t border-zinc-100 dark:border-zinc-800/80 mt-auto">
-                    {project.githubLink && (
-                      <a
-                        href={project.githubLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center space-x-2 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors font-medium text-sm"
-                      >
-                        <Github size={16} />
-                        <span>View Source</span>
-                      </a>
-                    )}
-
-                    {project.auxLink && (
-                      <a
-                        href={project.auxLink.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center space-x-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors font-medium text-sm ml-auto"
-                      >
-                        <ExternalLink size={16} />
-                        <span>{project.auxLink.label}</span>
-                      </a>
+                    {/* Mobile Inline Details (shown under active item on < md) */}
+                    {isSelected && (
+                      <div className="mt-2 mb-3 md:hidden">
+                        <ProjectDetails
+                          project={project}
+                          index={idx}
+                          total={projectsData.length}
+                        />
+                      </div>
                     )}
                   </div>
-                </div>
-              </div>
-            ))}
+                );
+              })}
+            </div>
+
+            {/* Right Column: Selected Project Details (Desktop) */}
+            <div className="hidden md:block">
+              <ProjectDetails
+                key={selectedProject.id}
+                project={selectedProject}
+                index={selectedIndex}
+                total={projectsData.length}
+              />
+            </div>
+
           </div>
         </div>
       </section>

@@ -28,11 +28,11 @@ function SkillIcon({ skill }) {
   return <Fallback size={15} className="text-blue-600 dark:text-blue-400 shrink-0" />;
 }
 
-export default function SkillsSection() {
+export default function SkillsSection({ isStacked = false }) {
   return (
     <>
-      <PageTitle title="Skills" />
-      <section className="px-6 flex flex-col justify-center min-h-[calc(100vh-6rem)] pt-28 pb-16 md:pt-24 md:pb-20 transition-colors duration-300 relative">
+      {!isStacked && <PageTitle title="Skills" />}
+      <section className={`px-6 flex flex-col overflow-x-clip transition-colors duration-300 relative ${isStacked ? 'py-10' : 'pt-4 pb-12 md:pt-6 md:pb-16'}`}>
 
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
           <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-500 blur-[120px] opacity-10 dark:opacity-20 rounded-full"></div>
@@ -42,7 +42,7 @@ export default function SkillsSection() {
         <div className="max-w-7xl mx-auto w-full relative z-10">
 
           {/* Header */}
-          <div className="text-center md:text-left mb-14">
+          <div className="text-center md:text-left mb-10 md:mb-14">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 leading-[1.1]">
               Technical{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-500 dark:from-blue-400 dark:to-emerald-400">

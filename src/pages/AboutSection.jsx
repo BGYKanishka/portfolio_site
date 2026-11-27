@@ -2,17 +2,17 @@
 import React from 'react';
 import PageTitle from '../components/PageTitle';
 
-export default function AboutSection() {
+export default function AboutSection({ isStacked = false }) {
   return (
     <>
-      <PageTitle title="About" />
+      {!isStacked && <PageTitle title="About" />}
 
-      <section className="px-6 flex items-center min-h-[calc(100vh-6rem)] pt-28 pb-16 md:pt-0 md:pb-0 transition-colors duration-300">
+      <section className={`px-6 flex items-start overflow-x-clip transition-colors duration-300 ${isStacked ? 'py-10' : 'pt-2 pb-12 md:pt-2 md:pb-16'}`}>
 
-        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
+        <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 lg:gap-16 items-start">
 
           {/* Text Column */}
-          <div className="flex flex-col items-start text-left z-20 order-2 md:order-2 self-start md:pt-12">
+          <div className="flex flex-col items-start text-left z-20 order-2 md:order-2">
 
             {/* Introduction */}
             <div className="mb-8">
@@ -65,17 +65,17 @@ export default function AboutSection() {
           </div>
 
           {/* Portrait Column */}
-          <div className="relative w-full flex justify-center md:justify-start order-1 md:order-1 mb-6 md:mb-0">
+          <div className="hidden md:flex relative w-full justify-center md:justify-start order-1 md:order-1 mb-6 md:mb-0">
 
             {/* Background Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-emerald-500 blur-[100px] w-[16rem] h-[16rem] md:w-[24rem] md:h-[24rem] lg:w-[28rem] lg:h-[28rem] opacity-20 dark:opacity-30 rounded-full z-0 pointer-events-none"></div>
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-emerald-500 blur-[100px] w-[14rem] h-[14rem] md:w-[22rem] md:h-[22rem] lg:w-[26rem] lg:h-[26rem] opacity-20 dark:opacity-30 rounded-full z-0 pointer-events-none"></div>
 
-            <div className="relative z-10 group flex justify-center">
+            <div className="relative z-10 group flex justify-center w-full">
               <img
                 src="./portrait.webp"
                 loading="lazy"
                 alt="Yehan Kanishka"
-                className="w-[22rem] sm:w-[26rem] md:w-[32rem] lg:w-[38rem] h-auto object-contain drop-shadow-2xl grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-in-out"
+                className="w-full max-w-[18rem] md:max-w-none md:w-[26rem] lg:w-[31rem] h-auto object-contain drop-shadow-2xl grayscale-[15%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-in-out"
               />
             </div>
 

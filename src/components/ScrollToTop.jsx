@@ -1,12 +1,14 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
-export default function ScrollToTop() {
+export default function ScrollToTop({ isMobile }) {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (!isMobile) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, isMobile]);
 
   return null;
 }

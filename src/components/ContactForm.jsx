@@ -22,10 +22,10 @@ export default function ContactForm() {
   };
 
   const inputClass =
-    'w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 rounded-xl border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition placeholder-zinc-400 dark:placeholder-zinc-600 text-sm';
+    'w-full px-4 py-3 bg-zinc-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 rounded-xl border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:border-blue-500 dark:focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition placeholder-zinc-400 dark:placeholder-zinc-600 text-base sm:text-sm';
 
   return (
-    <div className="w-full max-w-lg mx-auto p-8 bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-[#27272a] rounded-3xl shadow-xl shadow-zinc-200/50 dark:shadow-none transition-colors duration-300">
+    <div className="w-full max-w-lg mx-auto p-6 sm:p-8 bg-white dark:bg-[#18181b] border border-zinc-200 dark:border-[#27272a] rounded-3xl shadow-xl shadow-zinc-200/50 dark:shadow-none transition-colors duration-300">
 
       <div className="mb-7">
         <h2 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 mb-1">
