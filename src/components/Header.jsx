@@ -17,6 +17,7 @@ export default function Header({ isDark, toggleTheme }) {
     { name: 'About', path: '/about' },
     { name: 'Skills', path: '/skills' },
     { name: 'Projects', path: '/projects' },
+    { name: 'Certificates', path: '/certificates' },
     { name: 'Connect', path: '/contact' },
   ];
 

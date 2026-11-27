@@ -22,13 +22,13 @@ export default function AboutSection() {
 
           <div className="space-y-6 text-zinc-600 dark:text-zinc-400 text-base md:text-lg leading-relaxed max-w-xl">
             <p>
-              I am a Software Engineering undergraduate at the <strong className="font-semibold text-zinc-900 dark:text-zinc-100">University of Kelaniya</strong>, driven by building systems that connect software with real-world interactions.
+              I am a Software Engineering undergraduate at the <strong className="font-semibold text-zinc-900 dark:text-zinc-100">University of Kelaniya</strong>, with a growing specialisation in <strong className="font-semibold text-zinc-900 dark:text-zinc-100">DevOps, cloud infrastructure, and systems engineering</strong>.
             </p>
             <p>
-              Rather than focusing solely on traditional application development, I am passionate about creating solutions that integrate logic, data, and external environments to solve practical problems. While my foundation is firmly rooted in software engineering, I continuously explore beyond those boundaries—expanding into areas that challenge how systems are designed, built, and experienced.
+              My interests have naturally shifted toward how systems are deployed, scaled, and kept reliable at the infrastructure level — from container orchestration and cloud architecture (AWS) to building low-level tools and distributed backends from scratch.
             </p>
             <p>
-              Ultimately, my focus is on writing clean, maintainable code and developing projects that deliver a tangible, real-world impact.
+              I focus on writing purposeful, maintainable code and building things that have a real, measurable impact — whether that's a custom kernel, a distributed payment system, or a privacy-first native macOS app.
             </p>
           </div>
 

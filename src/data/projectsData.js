@@ -2,41 +2,115 @@ export const projectsData = [
   {
     id: 1,
     title: "Baleen Engine",
-    description: "A systems-level infrastructure tool designed to optimize Docker image distribution. Features an integrated CLI and a custom logic engine in Go, leveraging raw TCP and an embedded bbolt ledger to bypass HTTP overhead for high-speed local network transfers.",
-    techStack: ["Go", "Docker", "bbolt", "TCP Sockets", "CLI Architecture"],
+    description: "A local-first, peer-to-peer Docker image sharing engine packaged as a Docker Desktop Extension. Uses mDNS zero-config discovery, delta layer streaming (only missing layers transferred), TLS 1.3 encrypted TCP, and an approval workflow — all without touching a cloud registry.",
+    techStack: ["Go", "Docker Desktop Extension", "mDNS / zeroconf", "TLS 1.3", "bbolt", "TCP Sockets", "CLI"],
     githubLink: "https://github.com/BGYKanishka/baleen-engine",
-    auxLink: null,
+    auxLink: {
+      url: "https://hub.docker.com/r/yehankanishka/baleen-engine",
+      label: "Docker Hub"
+    },
     featured: true,
-    status: "Ongoing"
+    status: "Completed",
+    type: "systems",
+    highlights: [
+      "Zero-config LAN peer discovery",
+      "Delta layer streaming engine",
+      "TLS 1.3 encrypted P2P transfer",
+      "Docker Desktop Extension + CLI",
+    ],
   },
   {
     id: 2,
-    title: "TeaRoutePay",
-    description: "An industry-grade distributed microservices platform architected to automate regional tea transportation logistics, track collection weights, and process reliable farmer payments.",
-    techStack: ["Microservices", "Distributed Systems", "Backend Architecture"],
-    githubLink: "https://github.com/seng31242-tea-route-pay-2026/tea-collection-payment-system",
-    auxLink: null,
+    title: "Bookfair Management System",
+    description: "A full-stack platform for the Colombo International Bookfair (BMICH) — publishers reserve stalls on an interactive SVG hall map, gate staff verify attendees via camera QR scanning, and admins manage inventory and duties. Deployed on AWS (ap-southeast-2) with a Multi-AZ VPC, dual EC2 nodes behind an ALB, Amazon RDS PostgreSQL, Cognito OAuth2, SQS + SES async email pipeline, and Terraform IaC with zero-SSH GitHub Actions CI/CD via SSM.",
+    techStack: ["Java 17", "Spring Boot", "React 19", "Amazon RDS", "Amazon SQS", "Amazon Cognito", "Amazon SES", "EC2 + ALB", "Terraform", "Docker", "GitHub Actions", "Nginx"],
+    githubLink: "https://github.com/BGYKanishka/architecture_project",
+    auxLink: {
+      url: "https://bookfair.larmora.com/",
+      label: "Live Demo"
+    },
     featured: true,
-    status: "Ongoing"
+    status: "Completed",
+    type: "fullstack",
+    highlights: [
+      "Multi-AZ VPC + ALB on AWS ap-southeast-2",
+      "Amazon Cognito OAuth2 / PKCE auth",
+      "SQS → SES async email pipeline (<10ms)",
+      "Terraform IaC + GitHub Actions CI/CD",
+    ],
   },
   {
     id: 3,
-    title: "Bookfair Management System",
-    description: "An enterprise-grade stall reservation and management system built for the Colombo International Bookfair. Features a decoupled architecture with a REST API backend and a separate frontend interface.",
-    techStack: ["Java", "Spring Boot", "PostgreSQL", "React", "REST API"],
-    githubLink: "https://github.com/BGYKanishka/architecture_project",
-    auxLink: null,
+    title: "Student Project Portal",
+    description: "A centralized showcase platform for the University of Kelaniya where students publish their projects, companies discover talent, and admins moderate content. Designed around three distinct role-based flows.",
+    techStack: ["JavaScript", "Node.js", "React", "REST API", "Role-Based Access Control"],
+    githubLink: "https://github.com/BGYKanishka/Student_Project_Portal",
+    auxLink: {
+      url: "https://student-project-portal-mu6m.vercel.app/",
+      label: "Live Demo"
+    },
     featured: true,
-    status: "Completed"
+    status: "Completed",
+    type: "fullstack",
+    highlights: [
+      "Student project publishing flow",
+      "Company talent discovery",
+      "Admin moderation panel",
+      "Multi-role access control",
+    ],
   },
   {
     id: 4,
+    title: "Butler",
+    description: "A privacy-first, on-device meeting assistant for macOS. Listens, transcribes, and uses multimodal AI to deliver instant answers — all locally, nothing sent to the cloud. Automatically hides the UI during screen sharing to keep your screen private.",
+    techStack: ["Swift", "macOS", "Multimodal AI", "On-device ASR", "SwiftUI", "Screen Capture API"],
+    githubLink: "https://github.com/BGYKanishka/butler",
+    auxLink: {
+      url: "https://github.com/BGYKanishka/butler/releases/download/v1.0.1/Butler.dmg",
+      label: "Download .dmg"
+    },
+    featured: true,
+    status: "Completed",
+    type: "ai",
+    highlights: [
+      "100% on-device — zero cloud data",
+      "Hides UI during screen sharing",
+      "Real-time speech transcription",
+      "Multimodal context understanding",
+    ],
+  },
+  {
+    id: 5,
+    title: "TeaRoutePay",
+    description: "An industry-grade distributed microservices platform to automate regional tea transportation logistics, track leaf collection weights, calculate deductions, and process monthly farmer payments — with offline support for rural environments.",
+    techStack: ["Microservices", "Distributed Systems", "Backend Architecture", "REST API", "Docker"],
+    githubLink: "https://github.com/seng31242-tea-route-pay-2026/tea-collection-payment-system",
+    auxLink: null,
+    featured: true,
+    status: "Ongoing",
+    type: "distributed",
+    highlights: [
+      "Event-driven payment processing",
+      "Automatic deduction calculation",
+      "Offline-capable for rural use",
+      "Per-service isolated databases",
+    ],
+  },
+  {
+    id: 6,
     title: "YehanOS Custom Kernel",
-    description: "A simple, custom-built operating system developed from scratch to understand low-level hardware interactions and kernel architecture. Developed using a WSL Ubuntu environment.",
-    techStack: ["Assembly Language", "C", "Linux Kernel", "WSL"],
+    description: "A minimal x86 operating system built from scratch to explore how computers boot and how software interfaces directly with hardware. Includes a custom bootloader, kernel core, basic I/O drivers, and runs on QEMU emulation.",
+    techStack: ["Assembly (NASM)", "C", "QEMU", "FAT12", "x86 Architecture", "WSL"],
     githubLink: "https://github.com/BGYKanishka/YehanOS",
     auxLink: null,
     featured: false,
-    status: "Completed"
-  }
+    status: "Completed",
+    type: "systems",
+    highlights: [
+      "Custom bootloader (512-byte boot sector)",
+      "Bare-metal kernel in C & ASM",
+      "Hardware I/O & interrupt handling",
+      "Runs on QEMU x86 emulator",
+    ],
+  },
 ];
