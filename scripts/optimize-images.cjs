@@ -4,7 +4,7 @@ const path = require('path');
 
 const publicDir = path.join(__dirname, '..', 'public');
 
-const filesToOptimize = ['about.png', '123.png'];
+const filesToOptimize = ['about.png', 'portrait.png'];
 
 async function optimizeImages() {
   for (const file of filesToOptimize) {

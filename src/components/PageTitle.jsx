@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet';
 
 export default function PageTitle({ title }) {
   const fullTitle = title === "Home" 
-    ? "Yehan Kanishka | Systems & Software Engineer" 
+    ? "Yehan Kanishka | Software Engineer" 
     : `${title} | Yehan Kanishka`;
 
   return (

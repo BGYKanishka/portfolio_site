@@ -12,7 +12,7 @@ const certificates = [
     color: "from-orange-500 to-amber-500",
     bgGlow: "bg-orange-500",
     pdfPath: "./certificates/aws-technical-essentials.pdf",
-    year: "2025",
+    year: "2026",
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const certificates = [
     color: "from-blue-500 to-cyan-500",
     bgGlow: "bg-blue-500",
     pdfPath: "./certificates/aws-well-architected-foundations.pdf",
-    year: "2025",
+    year: "2026",
   },
 ];
 
@@ -39,12 +39,12 @@ export default function CertificatesSection() {
           <div className="absolute bottom-1/3 -left-32 w-[24rem] h-[24rem] bg-blue-500 blur-[150px] opacity-8 dark:opacity-15 rounded-full"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto w-full relative z-10">
+        <div className="max-w-6xl mx-auto w-full relative z-10">
 
           {/* Header */}
-          <div className="text-center md:text-left mb-16">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-6 leading-[1.1]">
-              Certificates &<br className="hidden md:block" />
+          <div className="text-center md:text-left mb-14">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 leading-[1.1]">
+              Certificates &
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 to-blue-500 dark:from-orange-400 dark:to-blue-400">
                 {" "}Credentials.
               </span>

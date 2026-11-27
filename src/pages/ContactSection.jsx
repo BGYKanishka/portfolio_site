@@ -8,14 +8,14 @@ export default function ContactSection() {
     <>
       <PageTitle title="Connect" />
       <section className="px-6 flex items-center min-h-[calc(100vh-6rem)] pt-28 pb-16 md:pt-0 md:pb-0 transition-colors duration-300">
-      <div className="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20 items-center">
 
         {/* Left Column */}
-        <div className="flex flex-col items-start text-left z-20 md:ml-8 lg:ml-16">
+        <div className="flex flex-col items-start text-left z-20">
           
           <div className="mb-10">
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-6 leading-[1.1]">
-              Let's <br className="hidden md:block" />
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4 leading-[1.1]">
+              Let's{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-500 dark:from-blue-400 dark:to-emerald-400">
                 Connect.
               </span>

@@ -23,17 +23,16 @@ export default function App() {
     <Router>
       <ScrollToTop />
       <StarryBackground />
-      <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-transparent text-zinc-900 dark:text-zinc-50 font-sans transition-colors duration-300 relative z-10">
-        
-        <Header isDark={isDark} toggleTheme={toggleTheme} />
+      <Header isDark={isDark} toggleTheme={toggleTheme} />
+      <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-transparent text-zinc-900 dark:text-zinc-50 font-sans relative z-10">
 
         <div className="pt-24"></div>
 
-        <main className="flex-grow">
+        <main className="flex-grow isolate">
           <AnimatedRoutes />
         </main>
         <Footer />
-        
+
       </div>
     </Router>
   );
