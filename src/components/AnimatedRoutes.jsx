@@ -1,6 +1,5 @@
-import React, { useEffect } from 'react';
-import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import HeroSection from '../pages/HeroSection';
 import AboutSection from '../pages/AboutSection';
@@ -8,60 +7,83 @@ import SkillsSection from '../pages/SkillsSection';
 import ProjectsSection from '../pages/ProjectsSection';
 import EducationSection from '../pages/EducationSection';
 import ContactSection from '../pages/ContactSection';
-import PageTransition from './PageTransition';
 import PageTitle from './PageTitle';
 import { MOBILE_SECTIONS, pathToSectionId, scrollToSection } from '../utils/mobileScroll';
 
-const MobileStackedPortfolio = ({ onActiveSectionChange }) => {
+const AnimatedRoutes = ({ onActiveSectionChange }) => {
   const location = useLocation();
+  const isInitialMount = useRef(true);
 
-  // Scroll to deep-linked route on initial mobile mount if not root
+  // Scroll to deep-linked route on mount or route change
   useEffect(() => {
-    const initialId = pathToSectionId(location.pathname);
-    if (initialId !== 'home') {
+    const targetId = pathToSectionId(location.pathname);
+    const shouldScroll = !isInitialMount.current || targetId !== 'home';
+    const behavior = isInitialMount.current ? 'auto' : 'smooth';
+    isInitialMount.current = false;
+
+    if (shouldScroll) {
       requestAnimationFrame(() => {
-        scrollToSection(initialId, 'auto');
+        scrollToSection(targetId, behavior);
       });
     }
-    // Only run when switching into mobile stacked view
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [location.pathname]);
 
-  // Track which section is currently in view for active mobile menu highlighting
+  // Track which section is currently in view for active navigation highlighting
   useEffect(() => {
     if (!onActiveSectionChange) return;
 
-    const sectionElements = MOBILE_SECTIONS
-      .map((s) => document.getElementById(s.id))
-      .filter(Boolean);
+    let rafId = null;
 
-    if (sectionElements.length === 0) return;
+    const updateActiveSection = () => {
+      rafId = null;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible.length > 0) {
-          onActiveSectionChange(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0, 0.15, 0.35, 0.6],
+      if (window.scrollY < 40) {
+        onActiveSectionChange('home');
+        return;
       }
-    );
 
-    sectionElements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      const scrollBottom = window.innerHeight + window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+      if (scrollBottom >= docHeight - 40) {
+        onActiveSectionChange(MOBILE_SECTIONS[MOBILE_SECTIONS.length - 1].id);
+        return;
+      }
+
+      const threshold = 150;
+      let current = 'home';
+
+      for (const section of MOBILE_SECTIONS) {
+        const el = document.getElementById(section.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = section.id;
+        }
+      }
+
+      onActiveSectionChange(current);
+    };
+
+    const handleScroll = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, [onActiveSectionChange]);
 
   return (
     <>
       <PageTitle title="Home" />
       <div className="divide-y divide-zinc-200/70 dark:divide-zinc-800/70">
-        <div id="home" className="scroll-mt-20">
+        <div id="home" className="scroll-mt-20 md:scroll-mt-24">
           <HeroSection isStacked />
         </div>
         <div id="about" className="scroll-mt-20">
@@ -81,28 +103,6 @@ const MobileStackedPortfolio = ({ onActiveSectionChange }) => {
         </div>
       </div>
     </>
-  );
-};
-
-const AnimatedRoutes = ({ isMobile, onActiveSectionChange }) => {
-  const location = useLocation();
-
-  if (isMobile) {
-    return <MobileStackedPortfolio onActiveSectionChange={onActiveSectionChange} />;
-  }
-
-  return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<PageTransition><HeroSection /></PageTransition>} />
-        <Route path="/about" element={<PageTransition><AboutSection /></PageTransition>} />
-        <Route path="/skills" element={<PageTransition><SkillsSection /></PageTransition>} />
-        <Route path="/projects" element={<PageTransition><ProjectsSection /></PageTransition>} />
-        <Route path="/education" element={<PageTransition><EducationSection /></PageTransition>} />
-        <Route path="/certificates" element={<Navigate to="/education" replace />} />
-        <Route path="/contact" element={<PageTransition><ContactSection /></PageTransition>} />
-      </Routes>
-    </AnimatePresence>
   );
 };
 

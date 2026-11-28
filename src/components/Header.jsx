@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, NavLink } from 'react-router-dom';
 import { Sun, Moon, Menu, X } from 'lucide-react';
 import { scrollToSection } from '../utils/mobileScroll';
 
-export default function Header({ isDark, toggleTheme, isMobile, activeMobileSection }) {
+export default function Header({ isDark, toggleTheme, activeSection }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasToggled, setHasToggled] = useState(false);
 
@@ -14,22 +13,20 @@ export default function Header({ isDark, toggleTheme, isMobile, activeMobileSect
   };
 
   const navLinks = [
-    { name: 'About', path: '/about', id: 'about' },
-    { name: 'Skills', path: '/skills', id: 'skills' },
-    { name: 'Projects', path: '/projects', id: 'projects' },
-    { name: 'Education', path: '/education', id: 'education' },
-    { name: 'Connect', path: '/contact', id: 'contact' },
+    { name: 'About', id: 'about' },
+    { name: 'Skills', id: 'skills' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Education', id: 'education' },
+    { name: 'Connect', id: 'contact' },
   ];
 
   const handleLogoClick = (e) => {
+    e.preventDefault();
     setIsMobileMenuOpen(false);
-    if (isMobile) {
-      e.preventDefault();
-      scrollToSection('home');
-    }
+    scrollToSection('home');
   };
 
-  const handleMobileNavClick = (sectionId) => {
+  const handleNavClick = (sectionId) => {
     setIsMobileMenuOpen(false);
     scrollToSection(sectionId);
   };
@@ -61,32 +58,35 @@ export default function Header({ isDark, toggleTheme, isMobile, activeMobileSect
       <header className="fixed top-0 left-0 right-0 w-full z-50 backdrop-blur-md bg-white/90 dark:bg-zinc-950/90 border-b border-zinc-200 dark:border-zinc-800 [transform:translate3d(0,0,0)] will-change-transform">
         <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
 
-          <Link
-            to="/"
+          <a
+            href="#home"
             onClick={handleLogoClick}
             className="text-xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 hover:opacity-80 transition-opacity"
           >
             YEHAN K.
-          </Link>
+          </a>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <NavLink
+              <button
                 key={link.name}
-                to={link.path}
-                className={({ isActive }) =>
-                  `text-sm font-medium transition-colors ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white'}`
-                }
+                type="button"
+                onClick={() => handleNavClick(link.id)}
+                className={`cursor-pointer text-sm font-medium transition-colors ${
+                  activeSection === link.id
+                    ? 'text-blue-600 dark:text-blue-400'
+                    : 'text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white'
+                }`}
               >
                 {link.name}
-              </NavLink>
+              </button>
             ))}
 
             <button
               onClick={handleToggle}
               aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-              className="p-2 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 transition-colors"
+              className="cursor-pointer p-2 rounded-full bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-900 dark:hover:bg-zinc-800 transition-colors"
             >
               {isDark ? <Sun size={18} className="text-zinc-400 hover:text-white" /> : <Moon size={18} className="text-zinc-600 hover:text-black" />}
             </button>
@@ -118,31 +118,18 @@ export default function Header({ isDark, toggleTheme, isMobile, activeMobileSect
           <div className="md:hidden bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
             <nav className="flex flex-col px-6 py-3 space-y-1">
               {navLinks.map((link) => (
-                isMobile ? (
-                  <button
-                    key={link.name}
-                    type="button"
-                    onClick={() => handleMobileNavClick(link.id)}
-                    className={`text-left py-2.5 text-base font-medium transition-colors ${
-                      activeMobileSection === link.id
-                        ? 'text-blue-600 dark:text-blue-400'
-                        : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
-                    }`}
-                  >
-                    {link.name}
-                  </button>
-                ) : (
-                  <NavLink
-                    key={link.name}
-                    to={link.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      `py-2.5 text-base font-medium transition-colors ${isActive ? 'text-blue-600 dark:text-blue-400' : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'}`
-                    }
-                  >
-                    {link.name}
-                  </NavLink>
-                )
+                <button
+                  key={link.name}
+                  type="button"
+                  onClick={() => handleNavClick(link.id)}
+                  className={`text-left py-2.5 text-base font-medium transition-colors ${
+                    activeSection === link.id
+                      ? 'text-blue-600 dark:text-blue-400'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-black dark:hover:text-white'
+                  }`}
+                >
+                  {link.name}
+                </button>
               ))}
             </nav>
           </div>

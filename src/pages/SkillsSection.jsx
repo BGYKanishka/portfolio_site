@@ -32,7 +32,7 @@ export default function SkillsSection({ isStacked = false }) {
   return (
     <>
       {!isStacked && <PageTitle title="Skills" />}
-      <section className={`px-6 flex flex-col overflow-x-clip transition-colors duration-300 relative ${isStacked ? 'py-10' : 'pt-4 pb-12 md:pt-6 md:pb-16'}`}>
+      <section className={`px-6 flex flex-col overflow-x-clip transition-colors duration-300 relative ${isStacked ? 'py-12 md:py-24' : 'pt-4 pb-12 md:pt-6 md:pb-16'}`}>
 
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
           <div className="absolute top-1/4 -left-32 w-96 h-96 bg-blue-500 blur-[120px] opacity-10 dark:opacity-20 rounded-full"></div>

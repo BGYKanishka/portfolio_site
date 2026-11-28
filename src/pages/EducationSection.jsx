@@ -59,7 +59,7 @@ export default function EducationSection({ isStacked = false }) {
       {!isStacked && <PageTitle title="Education" />}
       <section
         className={`px-6 flex flex-col overflow-x-clip transition-colors duration-300 relative ${
-          isStacked ? 'py-10' : 'pt-4 pb-12 md:pt-6 md:pb-16'
+          isStacked ? 'py-12 md:py-24' : 'pt-4 pb-12 md:pt-6 md:pb-16'
         }`}
       >
         {/* Ambient glows */}

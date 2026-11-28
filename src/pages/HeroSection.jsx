@@ -27,7 +27,7 @@ export default function HeroSection({ isStacked = false }) {
   return (
     <>
       {!isStacked && <PageTitle title="Home" />}
-      <section className={`px-6 flex items-end overflow-x-clip ${isStacked ? 'pt-6 pb-14' : 'pt-6 pb-16 md:min-h-[calc(100vh-6rem)] md:pt-0 md:pb-0'}`}>
+      <section className={`px-6 flex items-end overflow-x-clip ${isStacked ? 'pt-6 pb-14 md:min-h-[calc(100vh-6rem)] md:pt-0 md:pb-0' : 'pt-6 pb-16 md:min-h-[calc(100vh-6rem)] md:pt-0 md:pb-0'}`}>
         <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 lg:gap-16 h-full">
 
           {/* Portrait Column */}
@@ -95,7 +95,7 @@ export default function HeroSection({ isStacked = false }) {
                 <button
                   type="button"
                   onClick={() => scrollToSection('projects')}
-                  className="flex items-center justify-center space-x-2 bg-zinc-900 hover:bg-black dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 px-7 py-3.5 rounded-full text-sm font-semibold transition-all group"
+                  className="cursor-pointer flex items-center justify-center space-x-2 bg-zinc-900 hover:bg-black dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 px-7 py-3.5 rounded-full text-sm font-semibold transition-all group"
                 >
                   <span>View My Work</span>
                   <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />

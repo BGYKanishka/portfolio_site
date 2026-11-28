@@ -7,7 +7,7 @@ export default function AboutSection({ isStacked = false }) {
     <>
       {!isStacked && <PageTitle title="About" />}
 
-      <section className={`px-6 flex items-start overflow-x-clip transition-colors duration-300 ${isStacked ? 'py-10' : 'pt-2 pb-12 md:pt-2 md:pb-16'}`}>
+      <section className={`px-6 flex items-start overflow-x-clip transition-colors duration-300 ${isStacked ? 'py-12 md:py-24' : 'pt-2 pb-12 md:pt-2 md:pb-16'}`}>
 
         <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12 lg:gap-16 items-start">
 

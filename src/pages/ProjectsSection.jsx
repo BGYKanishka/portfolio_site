@@ -123,7 +123,7 @@ export default function ProjectsSection({ isStacked = false }) {
 
       <section
         className={`px-6 flex flex-col overflow-x-clip transition-colors duration-300 relative ${isStacked
-            ? 'py-10'
+            ? 'py-12 md:py-24'
             : 'pt-4 pb-12 md:pt-6 md:pb-16'
           }`}
       >

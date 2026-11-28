@@ -4,13 +4,10 @@ import Header from './components/Header';
 import AnimatedRoutes from './components/AnimatedRoutes';
 import Footer from './components/Footer';
 import StarryBackground from './components/StarryBackground';
-import ScrollToTop from './components/ScrollToTop';
-import { useIsMobile } from './hooks/useIsMobile';
 
 export default function App() {
   const [isDark, setIsDark] = useState(true);
-  const [activeMobileSection, setActiveMobileSection] = useState('home');
-  const isMobile = useIsMobile();
+  const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     if (isDark) {
@@ -24,23 +21,18 @@ export default function App() {
 
   return (
     <Router>
-      <ScrollToTop isMobile={isMobile} />
       <StarryBackground />
       <Header
         isDark={isDark}
         toggleTheme={toggleTheme}
-        isMobile={isMobile}
-        activeMobileSection={activeMobileSection}
+        activeSection={activeSection}
       />
       <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-transparent text-zinc-900 dark:text-zinc-50 font-sans relative z-10 overflow-x-clip">
 
         <div className="pt-20 md:pt-24"></div>
 
         <main className="flex-grow isolate">
-          <AnimatedRoutes
-            isMobile={isMobile}
-            onActiveSectionChange={setActiveMobileSection}
-          />
+          <AnimatedRoutes onActiveSectionChange={setActiveSection} />
         </main>
         <Footer />
 
