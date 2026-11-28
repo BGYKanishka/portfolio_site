@@ -54,3 +54,87 @@
   0% { transform: rotate(-180deg); }
   100% { transform: rotate(180deg); }
 }
+
+/* ── 6-Direction 3D Project Box ──────────────────────────────────────── */
+
+.project-box-scene {
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+}
+
+.project-box-depth {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-box-stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.project-box-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Face offsets using --turn-depth (--half-w for Y turns, --half-h for X turns) */
+.project-box-face--front-y { transform: rotateY(  0deg) translateZ(var(--turn-depth, 360px)); }
+.project-box-face--right   { transform: rotateY( 90deg) translateZ(var(--turn-depth, 360px)); }
+.project-box-face--left    { transform: rotateY(-90deg) translateZ(var(--turn-depth, 360px)); }
+.project-box-face--back-y  { transform: rotateY(180deg) translateZ(var(--turn-depth, 360px)); }
+
+.project-box-face--front-x { transform: rotateX(   0deg) translateZ(var(--turn-depth, 210px)); }
+.project-box-face--top     { transform: rotateX(  90deg) translateZ(var(--turn-depth, 210px)); }
+.project-box-face--bottom  { transform: rotateX( -90deg) translateZ(var(--turn-depth, 210px)); }
+.project-box-face--back-x  { transform: rotateX(-180deg) translateZ(var(--turn-depth, 210px)); }
+
+@keyframes boxDepthPull {
+  0% {
+    transform: translateZ(calc(-1 * var(--turn-depth, 360px)));
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  38% {
+    transform: translateZ(calc(-1.55 * var(--turn-depth, 360px)));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  100% {
+    transform: translateZ(calc(-1 * var(--turn-depth, 360px)));
+  }
+}
+
+@keyframes boxRotateRight  { from { transform: rotateY(0deg); } to { transform: rotateY(-90deg); } }
+@keyframes boxRotateLeft   { from { transform: rotateY(0deg); } to { transform: rotateY( 90deg); } }
+@keyframes boxRotateTop    { from { transform: rotateX(0deg); } to { transform: rotateX(-90deg); } }
+@keyframes boxRotateBottom { from { transform: rotateX(0deg); } to { transform: rotateX( 90deg); } }
+@keyframes boxRotateBackY  { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+@keyframes boxRotateBackX  { from { transform: rotateX(0deg); } to { transform: rotateX( 180deg); } }
+
+.project-depth--90  { animation: boxDepthPull 0.6s both; }
+.project-depth--180 { animation: boxDepthPull 0.7s both; }
+
+.project-turn--right  { animation: boxRotateRight  0.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.project-turn--left   { animation: boxRotateLeft   0.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.project-turn--top    { animation: boxRotateTop    0.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.project-turn--bottom { animation: boxRotateBottom 0.6s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.project-turn--back-y { animation: boxRotateBackY  0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.project-turn--back-x { animation: boxRotateBackX  0.7s cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-depth--90,
+  .project-depth--180,
+  .project-turn--right,
+  .project-turn--left,
+  .project-turn--top,
+  .project-turn--bottom,
+  .project-turn--back-y,
+  .project-turn--back-x {
+    animation-duration: 0.01ms;
+  }
+}
